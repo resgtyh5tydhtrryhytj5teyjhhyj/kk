@@ -73,6 +73,8 @@ wss.on('connection',s=>{
     else if(m.t==='msg'&&p&&typeof m.text==='string'&&m.text.trim()){
       const o={t:'msg',mid:String(m.mid).slice(0,40),text:m.text.slice(0,500)};send(p,o);send(s,{...o,mine:true});
     }else if(m.t==='react'&&p){const o={t:'react',mid:String(m.mid).slice(0,40)};send(p,o);send(s,o)}
+    else if(m.t==='theme'&&['insta','funny','angry','love','weather'].includes(m.th)){
+      const q=typeof m.to==='string'?(s.rec.f.includes(m.to)&&online(m.to)):p;if(q)send(q,{t:'theme',th:m.th,from:typeof m.to==='string'?s.rec.pid:null})}
     else if(m.t==='typing')send(p,{t:'typing'});
     else if(m.t==='report'&&p){
       s.u.blocked.add(p.id);unfriend(s,p.rec.pid);p.u.reports.add(s.id);
@@ -81,7 +83,7 @@ wss.on('connection',s=>{
     }
     else if(m.t==='adStart')s.ad=now;
     // Ashol ad network boshale ekhane tader server-side verification jog korben
-    else if(m.t==='adDone'&&s.ad&&now-s.ad>=AD){s.ad=0;s.u.pass+=PASS;send(s,{t:'pass',ms:s.u.pass})}
+    else if(m.t==='adDone'&&s.ad&&now-s.ad>=AD-2000){s.ad=0;s.u.pass+=PASS;send(s,{t:'pass',ms:s.u.pass})}
   });
 });
 setInterval(()=>wss.clients.forEach(s=>{if(!s.alive)return s.terminate();s.alive=false;s.ping()}),30e3);

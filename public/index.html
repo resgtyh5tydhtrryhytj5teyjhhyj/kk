@@ -59,7 +59,7 @@ details{position:relative}summary{list-style:none;cursor:pointer;font-size:24px;
 <select id="g" aria-label="Apni"><option value="m">Ami chele</option><option value="f">Ami meye</option></select>
 <div id="glogin"></div><small id="gnote">Gmail login na korle token o private chat save hobe na</small><p id="surprise"></p><label><input type="checkbox" id="age"> Amar boyosh 18 ba beshi</label><button class="go big" id="enter">Chat shuru korun ➜</button>
 <small>Ochena kauke nam, number ba OTP diben na. Private na korle chat save hoy na.</small></div></div>
-<div class="ov" id="ad" hidden><p>Ad cholche</p><div id="slot">(ekhane apnar ad network er code bosbe)</div><h2 id="count"></h2></div>
+<div class="ov" id="ad" hidden><p>⭐ Premium khulche</p><div id="slot">Ektu opekkha korun...</div><h2 id="count"></h2></div>
 <main><header><div class="logo sm">💬</div><div class="who"><b id="title">Adda</b><span>🪙 <span id="coins">0</span> ⏳ <span id="clock">30:00</span></span><span class="on"><i></i> <span class="num">1</span> online</span></div>
 <details><summary aria-label="Menu">⋮</summary><div class="menu"><select id="want" aria-label="Kake chan"><option value="any">Je keu</option><option value="m">Shudhu chele 🔒</option><option value="f">Shudhu meye 🔒</option></select><select id="theme" aria-label="Theme"><option value="insta">🌙 Insta dark</option><option value="funny">😂 Funny</option><option value="angry">😠 Angry</option><option value="love">💖 Love ⭐</option><option value="weather">🌧️ Weather ⭐</option></select><button id="watch">Ad dekhe 12 min premium</button><small id="left"></small><button id="rep">🚩 Report</button><button id="home">🏠 Home</button></div></details></header><nav><button id="tpub" class="go">🌍 Public chat</button><button id="tpriv">💌 Private chat</button><button id="tshop">🎁 Gift For Mine</button></nav>
 <div id="log" aria-live="polite"></div><div id="priv" hidden></div><div class="row" id="emo"></div>
@@ -75,7 +75,7 @@ function add(text,cls){const d=document.createElement('div');d.className=cls;d.t
 function hearts(){for(let i=0;i<25;i++){const h=document.createElement('span');h.className='h';h.textContent=['❤️','💖','💕'][i%3];h.style.left=Math.random()*95+'vw';h.style.animationDelay=Math.random()+'s';document.body.append(h);setTimeout(()=>h.remove(),4000)}}
 function paint(){
   const s=Math.ceil(pass/1000);$('left').textContent=s>0?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'';
-  if(s<=0){$('want').value='any';if(['love','weather'].includes(document.body.dataset.th))theme('insta')}
+  if(s<=0){$('want').value='any';if(['love','weather'].includes(document.body.dataset.th)&&!window.shared)theme('insta')}
 }
 function theme(t){document.body.dataset.th=t;$('theme').value=t;store('th',t)}
 setInterval(()=>{if(chat&&$('want').value!=='any'){pass=Math.max(0,pass-1000);$('left').textContent=Math.ceil(pass/60000)+' min'}},1000);
@@ -172,7 +172,7 @@ const before=on;on=m=>{
   if(m.t==='poor')return el('div','Token kom ache. 30 min adda dile 100 token paben','sys');
   if(m.t==='friends'){me=m.pid;logged=m.login;pm={};if(logged)try{pm=JSON.parse(store('pm:'+me))||{}}catch{}m.list.forEach(p=>pm[p]=pm[p]||[]);return}
   before(m);if(m.t==='dm'&&m.gift&&GIFTS[m.gift])play(m.gift)};
-function gsi(cfg){if(!cfg.gid)return;if(!window.google)return setTimeout(()=>gsi(cfg),300);
+function gsi(cfg){if(!cfg.gid){$('glogin').textContent='Gmail login shiggiri ashche';return}if(!window.google)return setTimeout(()=>gsi(cfg),300);
   google.accounts.id.initialize({client_id:cfg.gid,auto_select:true,callback:r=>{cred=r.credential;$('gnote').textContent='✅ Login hoyeche';if(ws){ws.onclose=null;ws.close();ws=null}}});
   google.accounts.id.renderButton($('glogin'),{theme:'filled_black',shape:'pill',size:'large'});google.accounts.id.prompt()}
 fetch('/config').then(r=>r.json()).then(c=>{gsi(c);const end=new Date(c.date);
@@ -195,4 +195,14 @@ show=()=>{privShow();const shop=tab==='shop';$('tshop').className=shop?'go':'';i
 setInterval(()=>{if(left>Math.max(0,base-59))left--;$('clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')},1000);
 $('tshop').onclick=()=>{tab='shop';view=pick=to=null;show()};
 const shopOn=on;on=m=>{shopOn(m);if(m.t==='coins'){base=left=(30-(m.min||0))*60;if(m.n!==last){last=m.n;if(tab==='shop')show()}}};
+const oldPaint=paint;paint=()=>{oldPaint();for(const o of $('want').options)if(o.value!=='any')o.textContent=o.textContent.replace(/🔒|🔓/u,pass>0?'🔓':'🔒')};
+let waitAd=false;const oldWatch=$('watch').onclick;$('watch').onclick=()=>{if(!ws||ws.readyState!==1)return add('Connection nai, page reload korun','sys');waitAd=true;oldWatch()};
+const oldPick=$('theme').onchange;$('theme').onchange=()=>{window.shared=false;oldPick();const th=document.body.dataset.th;
+  if(tab==='priv'&&view)out({t:'theme',th,to:view});else if(chat)out({t:'theme',th})};
+const themeOn=on;on=m=>{
+  if(m.t==='theme'){if(m.from&&!(tab==='priv'&&view===m.from))return;const mine=store('th');window.shared=true;theme(m.th);if(mine)store('th',mine);return}
+  if(m.t==='match'&&window.shared){window.shared=false;theme(store('th')||'insta')}
+  themeOn(m);
+  if(m.t==='pass'&&waitAd&&m.ms>0){waitAd=false;tab='pub';show();add('🔓 Premium khulche! ⋮ menu theke chele/meye bechhe Skip chapun','sys')}};
+$('priv').style.backgroundSize='110px';
 </script></body></html>
