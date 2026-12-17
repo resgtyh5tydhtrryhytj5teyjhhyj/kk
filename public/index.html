@@ -1,0 +1,198 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Adda: ochena karo sathe golpo</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--card:#1c1c22;--ink:#f5f5f7;--a:#c72c8c;--b:#6a3de8}
+[data-th=love]{--a:#ff2d6f;--b:#a134d6}[data-th=angry]{--a:#c4121f;--b:#b34700}[data-th=funny]{--a:#7a3ff2;--b:#0a7d6c}[data-th=weather]{--a:#1f5fd6;--b:#0b7c99}
+*{box-sizing:border-box;margin:0}body{font:16px 'Hind Siliguri',sans-serif;background:var(--bg);color:var(--ink);height:100dvh}
+main{max-width:560px;height:100%;margin:auto;display:flex;flex-direction:column;padding:10px;gap:8px}
+button,select,input{font:inherit;border:0;border-radius:22px;padding:8px 14px;background:var(--card);color:var(--ink);cursor:pointer}
+.go{background:linear-gradient(120deg,var(--a),var(--b));color:#fff;font-weight:600}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:8px 0}
+.m{max-width:80%;padding:8px 14px;border-radius:20px;background:var(--card);align-self:flex-start;position:relative;overflow-wrap:anywhere;user-select:none;margin-bottom:4px}
+.me{align-self:flex-end;background:linear-gradient(120deg,var(--a),var(--b));color:#fff}
+.r::after{content:'❤️';position:absolute;bottom:-10px;right:6px;font-size:13px}
+.sys{align-self:center;opacity:.7;font-size:14px}
+#text{flex:1;min-width:0;cursor:text}#emo{display:none}#emo.on{display:flex}#emo button{padding:4px 8px;font-size:22px}
+.ov{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:24px;text-align:center;z-index:5}
+[hidden]{display:none!important}
+.h{position:fixed;bottom:-40px;font-size:30px;pointer-events:none;animation:up 2.5s ease-in forwards}
+@keyframes up{to{transform:translateY(-105vh) rotate(25deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.h{display:none}}
+.ov{background:#000}
+#intro{z-index:9;cursor:pointer;transition:opacity .6s,transform .6s}#intro.bye{opacity:0;transform:scale(1.3);pointer-events:none}
+.ring{width:130px;height:130px;border-radius:38px;display:grid;place-items:center;font-size:64px;background:conic-gradient(#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);animation:pop .9s cubic-bezier(.2,1.6,.4,1) both,beat 1s 1s infinite}
+#intro h1{font-size:52px;animation:rise .8s .5s both}#intro p{animation:rise .8s .9s both}
+.m,.sys{animation:rise .35s cubic-bezier(.2,1.4,.4,1) both}
+#log{position:relative;border-radius:18px;padding:12px;background-size:110px;image-rendering:pixelated;animation:drift 12s linear infinite}
+.m{image-rendering:auto}button{transition:transform .15s}button:active{transform:scale(.9)}
+#love{background:linear-gradient(120deg,#d62976,#962fbf);color:#fff;animation:beat 1.2s infinite}
+@keyframes pop{from{transform:scale(0) rotate(-90deg)}}@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes beat{50%{scale:1.07}}@keyframes drift{to{background-position:110px 220px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style><style>
+body{background:radial-gradient(70% 50% at 15% 0,#6a3de840,transparent),radial-gradient(70% 50% at 90% 100%,#c72c8c38,transparent),#07070d}
+main{max-width:680px;padding:12px}.ov{background:#07070d}
+.card,header,footer,.end{background:#ffffff0d;border:1px solid #ffffff1a;backdrop-filter:blur(18px)}
+.card{width:min(420px,100%);border-radius:32px;padding:30px;display:flex;flex-direction:column;gap:14px;text-align:left;margin:auto;animation:rise .7s both}
+.ov{overflow-y:auto}h1{font-size:40px;line-height:1.15}small{opacity:.65}
+.logo{width:58px;height:58px;flex:none;border-radius:20px 20px 20px 6px;display:grid;place-items:center;font-size:28px;background:linear-gradient(135deg,var(--a),var(--b));box-shadow:0 8px 30px #6a3de880}
+.logo.sm{width:40px;height:40px;font-size:20px;border-radius:14px 14px 14px 4px}
+.on i{display:inline-block;width:9px;height:9px;border-radius:9px;background:#32e68a;box-shadow:0 0 10px #32e68a}
+.big{padding:16px;font-size:19px;box-shadow:0 10px 34px #c72c8c66}
+header,footer{display:flex;align-items:center;gap:10px;border-radius:26px;padding:10px}
+.who{flex:1;display:flex;flex-direction:column;line-height:1.3}.who .on{font-size:13px;opacity:.75}
+details{position:relative}summary{list-style:none;cursor:pointer;font-size:24px;padding:0 10px}
+.menu{position:absolute;right:0;top:44px;z-index:4;width:250px;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:22px;background:#17171f;border:1px solid #ffffff1f;animation:rise .25s both}
+#form{flex:1;display:flex;gap:6px;min-width:0}#next{background:#f4f2ff;color:#14121f;font-weight:700;white-space:nowrap}
+.end{align-self:center;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:24px;text-align:center}
+</style><style>header{position:relative;z-index:4}</style><style>nav{display:flex;gap:8px}nav button{flex:1}#priv{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:12px}</style><style>.big-gift{position:fixed;inset:0;display:grid;place-content:center;text-align:center;font-size:130px;pointer-events:none;z-index:8;animation:gift 3s forwards}.big-gift b{font-size:34px}@keyframes gift{0%{transform:scale(0) rotate(-40deg)}25%{transform:scale(1.25)}40%,75%{transform:scale(1)}100%{transform:scale(1.6);opacity:0}}</style><script src="https://accounts.google.com/gsi/client" async></script><script src="/gifts.js"></script><style>.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;flex:none}.grid button{aspect-ratio:1;border-radius:18px;position:relative;padding:4px;font-size:12px;line-height:1.3;border:1px solid #ffffff1f}.grid i{display:block;font-style:normal;font-size:32px}.grid em{position:absolute;top:4px;left:8px;font-style:normal;opacity:.55}
+.box{flex:none;text-align:center;padding:18px;border-radius:22px;background:linear-gradient(135deg,#d62976,#6a3de8);font-size:19px;font-weight:600;animation:rise .4s both}
+.fx{position:fixed;inset:0;z-index:8;overflow:hidden;pointer-events:none;display:grid;place-content:center;text-align:center;animation:fade 4.5s forwards}.fx .c{font-size:140px;filter:drop-shadow(0 0 30px #fff8)}.fx b{font-size:28px;color:#fff}.fx span{position:absolute;font-size:28px;opacity:0}
+.pop{animation:pop 1s both}.beat{animation:beat .7s infinite}.spin{animation:spin 2.5s linear infinite}.drop{animation:drop 1.2s cubic-bezier(.3,1.6,.5,1) both}.fly{animation:fly 4.5s linear both}
+.fall span{top:-50px;animation:fall 3s var(--d) linear}.rise span{bottom:-50px;animation:up2 3s var(--d) linear}.burst span{top:50%;left:50%!important;animation:burst 1.6s var(--d) ease-out}.swirl span{top:50%;left:50%!important;animation:swirl 3s var(--d) ease-out}
+@keyframes fade{0%{opacity:0}8%,85%{opacity:1}100%{opacity:0}}@keyframes spin{to{transform:rotateY(360deg)}}@keyframes drop{from{transform:translateY(-80vh) rotate(-30deg)}}@keyframes fly{from{transform:translateX(-55vw)}to{transform:translateX(55vw)}}
+@keyframes fall{0%{opacity:1}100%{opacity:1;transform:translateY(110vh) rotate(360deg)}}@keyframes up2{0%{opacity:1}100%{opacity:0;transform:translateY(-105vh)}}@keyframes burst{0%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.6)}}
+@keyframes swirl{0%{opacity:1;transform:rotate(var(--r)) translateX(0)}100%{opacity:0;transform:rotate(calc(var(--r) + 720deg)) translateX(60vmax)}}</style></head><body><div class="ov" id="intro"><div class="ring">💬</div><h1>Adda</h1><p>Ochena theke apon</p></div>
+<div class="ov" id="gate"><div class="card"><div class="logo">💬</div><h1>Mon khule<br>adda din.</h1><p>Text chat, signup chara.</p>
+<p class="on"><i></i> <b class="num">1</b> jon online</p>
+<select id="g" aria-label="Apni"><option value="m">Ami chele</option><option value="f">Ami meye</option></select>
+<div id="glogin"></div><small id="gnote">Gmail login na korle token o private chat save hobe na</small><p id="surprise"></p><label><input type="checkbox" id="age"> Amar boyosh 18 ba beshi</label><button class="go big" id="enter">Chat shuru korun ➜</button>
+<small>Ochena kauke nam, number ba OTP diben na. Private na korle chat save hoy na.</small></div></div>
+<div class="ov" id="ad" hidden><p>Ad cholche</p><div id="slot">(ekhane apnar ad network er code bosbe)</div><h2 id="count"></h2></div>
+<main><header><div class="logo sm">💬</div><div class="who"><b id="title">Adda</b><span>🪙 <span id="coins">0</span> ⏳ <span id="clock">30:00</span></span><span class="on"><i></i> <span class="num">1</span> online</span></div>
+<details><summary aria-label="Menu">⋮</summary><div class="menu"><select id="want" aria-label="Kake chan"><option value="any">Je keu</option><option value="m">Shudhu chele 🔒</option><option value="f">Shudhu meye 🔒</option></select><select id="theme" aria-label="Theme"><option value="insta">🌙 Insta dark</option><option value="funny">😂 Funny</option><option value="angry">😠 Angry</option><option value="love">💖 Love ⭐</option><option value="weather">🌧️ Weather ⭐</option></select><button id="watch">Ad dekhe 12 min premium</button><small id="left"></small><button id="rep">🚩 Report</button><button id="home">🏠 Home</button></div></details></header><nav><button id="tpub" class="go">🌍 Public chat</button><button id="tpriv">💌 Private chat</button><button id="tshop">🎁 Gift For Mine</button></nav>
+<div id="log" aria-live="polite"></div><div id="priv" hidden></div><div class="row" id="emo"></div>
+<footer><button id="next">Khujun</button><button id="love" hidden>💌 Private</button><form id="form"><button type="button" id="eb" aria-label="Emoji">😊</button><input id="text" maxlength="500" placeholder="Likhun..." autocomplete="off"><button class="go" aria-label="Send">➤</button></form></footer></main>
+<script>
+const $=i=>document.getElementById(i);
+const store=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}};
+const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+const id=store('id')||uid();store('id',id);
+let ws,pass=0,chat=false,typedAt=0;
+const out=o=>ws&&ws.readyState===1&&ws.send(JSON.stringify(o));
+function add(text,cls){const d=document.createElement('div');d.className=cls;d.textContent=text;$('log').append(d);$('log').scrollTop=1e9;return d}
+function hearts(){for(let i=0;i<25;i++){const h=document.createElement('span');h.className='h';h.textContent=['❤️','💖','💕'][i%3];h.style.left=Math.random()*95+'vw';h.style.animationDelay=Math.random()+'s';document.body.append(h);setTimeout(()=>h.remove(),4000)}}
+function paint(){
+  const s=Math.ceil(pass/1000);$('left').textContent=s>0?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):'';
+  if(s<=0){$('want').value='any';if(['love','weather'].includes(document.body.dataset.th))theme('insta')}
+}
+function theme(t){document.body.dataset.th=t;$('theme').value=t;store('th',t)}
+setInterval(()=>{if(chat&&$('want').value!=='any'){pass=Math.max(0,pass-1000);$('left').textContent=Math.ceil(pass/60000)+' min'}},1000);
+function on(m){
+  if(m.t==='pass'){pass=m.ms;paint()}
+  if(m.t==='wait'){chat=false;$('log').textContent='';add('Kauke khujchi...','sys')}
+  if(m.t==='match'){chat=true;$('log').textContent='';add((m.g==='f'?'Ekjon meye':'Ekjon chele')+' eseche. Hi bolun 👋','sys');$('next').textContent='Porer jon'}
+  if(m.t==='left'){chat=false;add('Chat shesh hoyeche','sys')}
+  if(m.t==='banned')add('Onek report er karone 24 ghonta bondho','sys');
+  if(m.t==='typing'){$('text').placeholder='Likhche...';clearTimeout(on.t);on.t=setTimeout(()=>$('text').placeholder='Likhun...',1500)}
+  if(m.t==='msg'){const d=add(m.text,'m'+(m.mine?' me':''));d.dataset.id=m.mid;d.ondblclick=()=>out({t:'react',mid:m.mid});
+    if(/i\s*(love|luv)\s*(u|you)|[vb]h?alo ?ba[sc]h?i|ভালো ?বাসি/i.test(m.text))hearts()}
+  if(m.t==='react')document.querySelectorAll('.m').forEach(d=>d.dataset.id===m.mid&&d.classList.add('r'));
+}
+function connect(){
+  ws=new WebSocket(location.origin.replace('http','ws'));
+  ws.onopen=()=>out({t:'hello',id,g:$('g').value});
+  ws.onmessage=e=>on(JSON.parse(e.data));
+  ws.onclose=e=>{chat=false;add('Connection kete geche. Page reload korun.','sys')};
+}
+$('enter').onclick=()=>{if(!$('age').checked)return;$('gate').hidden=true;connect()};
+$('next').onclick=()=>out({t:'find',want:$('want').value});
+$('rep').onclick=()=>{if(chat){out({t:'report'});add('Report hoyeche','sys')}};
+$('want').onchange=()=>{if($('want').value!=='any'&&pass<=0){$('want').value='any';add('Age ad dekhe premium nin','sys')}};
+$('theme').onchange=()=>{const t=$('theme').value;if(['love','weather'].includes(t)&&pass<=0){add('Ei theme premium, age ad dekhun','sys');theme('insta')}else theme(t)};
+$('watch').onclick=()=>{out({t:'adStart'});$('ad').hidden=false;let n=16;const tick=()=>{$('count').textContent=--n;if(n)setTimeout(tick,1000);else{out({t:'adDone'});$('ad').hidden=true}};tick()};
+'😀 😂 🤣 😊 😍 🥰 😘 😎 🤔 😅 😭 😡 🥺 😴 🙄 😳 👍 👏 🙏 🔥 ❤️ 💔 🎉 👋'.split(' ').forEach(e=>{const b=document.createElement('button');b.textContent=e;b.onclick=()=>{$('text').value+=e;$('text').focus()};$('emo').append(b)});
+$('eb').onclick=()=>$('emo').classList.toggle('on');
+$('text').oninput=()=>{if(Date.now()-typedAt>1000){typedAt=Date.now();out({t:'typing'})}};
+$('form').onsubmit=e=>{e.preventDefault();const v=$('text').value.trim();if(v&&chat){out({t:'msg',mid:uid(),text:v});$('text').value=''}};
+theme(['insta','funny','angry'].includes(store('th'))?store('th'):'insta');
+</script><script>
+const bye=()=>$('intro').classList.add('bye');$('intro').onclick=bye;setTimeout(bye,2800);
+const art={insta:'✨',love:'💖',angry:'💢',funny:'🤪',weather:'🌧️'};
+const oldTheme=theme;theme=t=>{oldTheme(t);const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.globalAlpha=.3;x.font='14px serif';x.fillText(art[t],4,18);x.fillText(art[t],28,42);$('log').style.backgroundImage='url('+c.toDataURL()+')'};
+theme(document.body.dataset.th);
+let pm={},me='',logged=false;
+let view=null,partner=null,live=[],tab='pub',asked=false,news=0;
+const keep=()=>{if(logged)store('pm:'+me,JSON.stringify(pm))};
+const el=(tag,text,cls,fn)=>{const d=document.createElement(tag);d.textContent=text;d.className=cls||'';d.onclick=fn||null;$('priv').append(d);return d};
+function show(){
+  const pub=tab==='pub';$('log').hidden=!pub;$('priv').hidden=pub;$('next').hidden=!pub;$('love').hidden=!(pub&&chat&&!partner&&!asked);
+  $('tpub').className=pub?'go':'';$('tpriv').className=pub?'':'go';$('tpriv').textContent='💌 Private chat'+(news?' ('+news+')':'');
+  if(pub)return;$('priv').textContent='';
+  if(!view){const k=Object.keys(pm);if(!k.length)el('div','Dujon accept korle chat ekhane thakbe','sys');
+    return k.forEach((p,i)=>el('button','💖 Priyo '+(i+1)+': '+(pm[p].at(-1)?.text||'Hi bolun'),'',()=>{view=p;show()}))}
+  el('button','⬅ Sob private chat','',()=>{view=null;show()});
+  pm[view].forEach(x=>el('div',x.text,'m'+(x.mine?' me':'')));
+  const del=el('button','Ei chat muchun','sys',()=>{if(del.textContent==='Ei chat muchun'){del.textContent='Sure? Abar tap korun';return}out({t:'unfriend',pid:view});delete pm[view];keep();view=null;show()});
+  $('priv').scrollTop=1e9}
+$('tpub').onclick=()=>{tab='pub';show()};
+$('tpriv').onclick=()=>{tab='priv';view=null;news=0;show()};
+const drop=()=>document.querySelectorAll('.ask').forEach(e=>e.remove());
+const oldOn=on;on=m=>{
+  if(m.t==='dm'){(pm[m.from]=pm[m.from]||[]).push({text:m.text,mine:m.mine});keep();if(!m.mine&&(tab!=='priv'||view!==m.from))news++;return show()}
+  if(m.t==='gone'){if(tab==='priv')el('div','Ei connection ar nai, message jay nai','sys');return}
+  if(m.t==='asked'){drop();const d=add('','end ask');d.append('💌 Se apnar sathe private chat korte chay');
+    for(const [n,t] of [['Accept','love'],['Reject','reject']]){const b=document.createElement('button');b.textContent=n;if(t==='love')b.className='go';b.onclick=()=>{out({t});asked=true;drop();show()};d.append(b)}
+    tab='pub';return show()}
+  if(m.t==='rejected')return add('Se request reject koreche','sys');
+  if(m.t==='private'){partner=m.pid;pm[partner]=[...live];keep();drop();hearts();add('Accept hoyeche! Private chat tab e save holo 💖','sys');return show()}
+  oldOn(m);
+  if(m.t==='match'){partner=null;live=[];asked=false;$('next').textContent='Skip ⏭';show()}
+  if(['wait','left','banned'].includes(m.t)){partner=null;drop();setTimeout(show)}
+  if(m.t==='msg'){const x={text:m.text,mine:m.mine};live.push(x);live=live.slice(-100);if(partner){(pm[partner]=pm[partner]||[]).push(x);keep()}}
+};
+$('love').onclick=()=>{out({t:'love'});asked=true;add('Request pathano holo, uttorer opekkha','sys');show()};
+const oldSend=$('form').onsubmit;$('form').onsubmit=e=>{if(tab==='pub')return oldSend(e);e.preventDefault();const v=$('text').value.trim();if(v&&view){out({t:'dm',to:view,text:v});$('text').value=''}};
+$('home').addEventListener('click',()=>{tab='pub';view=null;setTimeout(show)});
+let sx=0,sy=0;$('log').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('log').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(chat&&!view&&dx<-90&&Math.abs(dy)<60)$('next').click()},{passive:true});
+let auto=false;
+const count=()=>fetch('/online').then(r=>r.text()).then(n=>document.querySelectorAll('.num').forEach(e=>e.textContent=Math.max(1,+n||0))).catch(()=>{});count();setInterval(count,10000);
+$('enter').onclick=()=>{if(!$('age').checked){$('age').parentNode.style.color='#ff7a90';return}$('gate').hidden=true;if(!ws){auto=true;connect()}else $('next').click()};
+$('home').onclick=()=>{out({t:'stop'});chat=false;view=partner=null;$('love').hidden=true;$('log').textContent='';$('title').textContent='Adda';$('next').textContent='Khujun';$('gate').hidden=false};
+const prev=on;on=m=>{prev(m);
+  if(m.t==='pass'&&auto){auto=false;$('next').click()}
+  const t={wait:'Khujchi...',match:'Ochena ekjon',left:'Se chole geche',private:'Priyo manush 💖'}[m.t];if(t)$('title').textContent=t;
+  if(m.t==='left'){const d=add('','end');d.append('Notun karo sathe kotha bolben?');for(const [n,id] of [['Notun chat','next'],['Home','home']]){const b=document.createElement('button');b.textContent=n;if(id==='next')b.className='go';b.onclick=()=>$(id).click();d.append(b)}$('log').scrollTop=1e9}
+};
+document.addEventListener('click',e=>{const d=document.querySelector('details');if(e.target.closest('.menu button')||!e.target.closest('details'))d.open=false});
+$('rep').onclick=()=>{if(!chat)return add('Report korte hole age karo sathe chat e thakte hobe','sys');out({t:'report'});add('Report hoyeche','sys')};
+let cred='',coins=0;
+const baseConnect=connect;connect=()=>{baseConnect();ws.onopen=()=>out({t:'hello',id,g:$('g').value,cred})};
+function play(g){const[label,,c,motion,parts,col]=GIFTS[g],[icon,...n]=label.split(' '),p=parts.split(' ');
+  const d=document.createElement('div');d.className='fx '+motion;d.style.background='radial-gradient(circle,'+col+'ee,#000d)';
+  const big=document.createElement('div');big.className='c '+c;big.textContent=icon;const b=document.createElement('b');b.textContent=n.join(' ');d.append(big,b);
+  for(let i=0;i<(g==='g21'?100:36);i++){const e=document.createElement('span');e.textContent=p[i%p.length];e.style.left=Math.random()*95+'%';const an=Math.random()*6.28,r=20+Math.random()*30;
+    e.style.cssText+=`;--d:${Math.random()*1.4}s;--x:${Math.cos(an)*r}vmax;--y:${Math.sin(an)*r}vmax;--r:${i*37}deg`;d.append(e)}
+  document.body.append(d);setTimeout(()=>d.remove(),4500)}
+let to=null;const baseShow=show;show=()=>{baseShow();if(tab!=='priv'||!view)return;el('button','🎁 Gift pathan','go',()=>{to=view;tab='shop';pick=null;show()});$('priv').scrollTop=1e9};
+const before=on;on=m=>{
+  if(m.t==='coins'){coins=m.n;$('coins').textContent=m.n;return}
+  if(m.t==='poor')return el('div','Token kom ache. 30 min adda dile 100 token paben','sys');
+  if(m.t==='friends'){me=m.pid;logged=m.login;pm={};if(logged)try{pm=JSON.parse(store('pm:'+me))||{}}catch{}m.list.forEach(p=>pm[p]=pm[p]||[]);return}
+  before(m);if(m.t==='dm'&&m.gift&&GIFTS[m.gift])play(m.gift)};
+function gsi(cfg){if(!cfg.gid)return;if(!window.google)return setTimeout(()=>gsi(cfg),300);
+  google.accounts.id.initialize({client_id:cfg.gid,auto_select:true,callback:r=>{cred=r.credential;$('gnote').textContent='✅ Login hoyeche';if(ws){ws.onclose=null;ws.close();ws=null}}});
+  google.accounts.id.renderButton($('glogin'),{theme:'filled_black',shape:'pill',size:'large'});google.accounts.id.prompt()}
+fetch('/config').then(r=>r.json()).then(c=>{gsi(c);const end=new Date(c.date);
+  const tick=()=>{const t=Math.max(0,end-Date.now())/1000;$('surprise').textContent=t?'🎁 Surprise ashche: '+Math.floor(t/86400)+' din '+Math.floor(t%86400/3600)+' ghonta '+Math.floor(t%3600/60)+' min '+Math.floor(t%60)+' sec':'🎉 Surprise er din eshe geche!'};tick();setInterval(tick,1000)});
+let pick=null,opened=false,left=1800,base=1800,last=-1;const privShow=show;
+const BOX_END=new Date('2027-01-16T00:00:00+06:00');
+const boxTime=()=>{const t=Math.max(0,BOX_END-Date.now())/1000;return t?'⏳ '+Math.floor(t/86400)+' din '+Math.floor(t%86400/3600)+' ghonta '+Math.floor(t%3600/60)+' min':'🎉 Din eshe geche!'};
+show=()=>{privShow();const shop=tab==='shop';$('tshop').className=shop?'go':'';if(!shop)return;
+  $('tpriv').className='';$('priv').textContent='';el('div','Apnar token: 🪙 '+coins,'sys');
+  el('button','🎁 Surprise box','go',()=>{opened=!opened;show()});
+  if(opened){const d=el('div','','box');for(const t of ['Save your tokens for your love 💖','Find your money, and go on a date 🌹',boxTime()]){const x=document.createElement('p');x.textContent=t;d.append(x)}}
+  if(!pick){const gr=el('div','','grid');Object.entries(GIFTS).forEach(([g,[label,price]],i)=>{const[icon,...n]=label.split(' ');const b=document.createElement('button');
+      for(const[tag,t]of[['em',i+1],['i',icon],['div',n.join(' ')],['div','🪙 '+price]]){const x=document.createElement(tag);x.textContent=t;b.append(x)}
+      b.onclick=()=>{pick=g;show();$('priv').scrollTop=0};gr.append(b)});return}
+  el('button','⬅ Sob gift','',()=>{pick=null;show()});el('div',GIFTS[pick][0]+' 🪙 '+GIFTS[pick][1],'sys');
+  el('button','👀 Preview','',()=>play(pick));
+  if(coins<GIFTS[pick][1])return el('div','Aro 🪙 '+(GIFTS[pick][1]-coins)+' lagbe','sys');
+  const k=Object.keys(pm);if(!k.length)return el('div','Age karo sathe private chat accept korun','sys');
+  k.forEach((p,n)=>{if(!to||to===p)el('button','💖 Priyo '+(n+1)+' ke pathan','go',()=>{out({t:'gift',to:p,g:pick});pick=to=null;show()})})};
+setInterval(()=>{if(left>Math.max(0,base-59))left--;$('clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')},1000);
+$('tshop').onclick=()=>{tab='shop';view=pick=to=null;show()};
+const shopOn=on;on=m=>{shopOn(m);if(m.t==='coins'){base=left=(30-(m.min||0))*60;if(m.n!==last){last=m.n;if(tab==='shop')show()}}};
+</script></body></html>
